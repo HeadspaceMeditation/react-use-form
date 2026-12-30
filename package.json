@@ -16,7 +16,9 @@
     "build": "tsdx build",
     "test": "tsdx test --passWithNoTests --watchAll",
     "lint": "tsdx lint",
-    "prepare": "tsdx build"
+    "prepare": "tsdx build",
+    "publish:github": "node scripts/publish-github-packages.cjs",
+    "test:scripts": "node --test scripts/"
   },
   "peerDependencies": {
     "react": ">=16"
@@ -60,5 +62,12 @@
   },
   "resolutions": {
     "eslint": "7.17.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HeadspaceMeditation/react-use-form.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }

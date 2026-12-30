@@ -8,7 +8,13 @@ Just specify your object's shape + validation rules and `useForm` gives you a `f
 
 ## Installation
 
-`npm install @ginger.io/react-use-form`
+`npm install @ginger.io/react-use-form@npm:@headspacemeditation/react-use-form` (published to GitHub Packages; imports stay `@ginger.io/react-use-form`).
+Add to `.npmrc` (or the `headspacemeditation` scope in `.yarnrc.yml`), with a `GITHUB_TOKEN` that has `read:packages`:
+
+```
+@headspacemeditation:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
 
 ## Usage
 
@@ -207,3 +213,16 @@ An array field whose default value is `[]`.
 #### nonEmptyArrayField()
 
 An array field whose default value is `[]`, but has a validation rule attached that shows an error if the array is empty when validation on this field is triggered.
+
+## Publishing
+
+Releases go to GitHub Packages as `@headspacemeditation/react-use-form`; the source package name stays `@ginger.io/react-use-form`.
+Bump `version` in `package.json`, then run:
+
+```sh
+GITHUB_TOKEN=<token with write:packages> yarn publish:github   # add --dry-run to check first
+```
+
+`scripts/publish-github-packages.cjs` builds, rewrites the published `package.json` (renames it and turns
+`@ginger.io/*` dependencies into `npm:@headspacemeditation/*` aliases), publishes, then restores `package.json`.
+Do not run `npm publish` / `yarn npm publish` directly.

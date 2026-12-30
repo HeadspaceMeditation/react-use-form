@@ -20,3 +20,4 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - run: yarn install
       - run: yarn tsdx test
+      - run: yarn test:scripts
